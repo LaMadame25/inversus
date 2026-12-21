@@ -846,6 +846,7 @@ section[id],footer[id]{scroll-margin-top:72px}
 @keyframes foil{from{background-position:130% 0}to{background-position:-130% 0}}
 .acard.lock{border-style:dashed;border-color:rgba(162,188,203,.28);background:#0a0910;box-shadow:none}
 .acard.lock .ac-name{color:#6f7b85}
+.acard.lock .ac-qm{font:800 2.6rem/1 var(--serif);color:#3a4350;user-select:none}
 .acard.lock .ac-top{color:#6f7b85}
 .acard.big{--cs:1;font-size:calc(1rem*var(--cs));aspect-ratio:auto;width:21.8em;padding:1em 1.1em 1.2em;border-radius:.875em}
 .acard.big .ac-art{flex:none;padding:.9em 0;margin:.35em 0;border-radius:.625em}
@@ -4149,18 +4150,16 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
     var PACK_EVERY=10;
     var RAR={c:'Comune',r:'Rara',e:'Epica',l:'Leggendaria',s:'Rarissima'};
     var RW={c:48,r:30,e:16,l:6};
-    var ALBUM_ORDER=['dop','mon','com','sco','sug','sce','cos','fon','mac','tru','reg','cmm','woo'];
+    var ALBUM_ORDER=['dop','com','sco','sug','sce','cos','fon','tru','reg','cmm','woo'];
     var TOTAL=ALBUM_ORDER.length+1;
     var CARDS={
       dop:{name:'Fotogoffredo',rar:'e',tag:'Dipinge con la luce.',desc:'Ogni inquadratura è una questione di luce e di ombra. Chi guarda non se ne accorge, ma è lui a guidare i suoi occhi.',ref:'Pensa a Roger Deakins, premio Oscar per Blade Runner 2049 e per 1917.'},
-      mon:{rar:'r',tag:'Decide cosa vedi e per quanto tempo.',desc:'Un film nasce due volte: sul set e in sala di montaggio. Tagliare ciò che non serve, anche se è bello, è metà del mestiere.',ref:'Pensa a Thelma Schoonmaker, storica montatrice di Martin Scorsese.'},
       com:{name:'Goffredo-Mozart',rar:'e',tag:'Ti fa provare qualcosa prima che tu sappia perché.',desc:'Con due note diverse una scena cambia significato. Lavora sull’invisibile: l’atmosfera, la tensione, il ricordo che resta quando la sala si svuota.',ref:'Pensa a Ennio Morricone, le cui colonne sonore si riconoscono dopo poche note.'},
       sco:{name:'Lo Scenogoffredo',rar:'r',tag:'Costruisce il mondo in cui credi.',desc:'Prima che un attore parli, il mondo deve esistere. Una stanza racconta chi la abita, e qualcuno ha deciso ogni oggetto.',ref:'Pensa a Dante Ferretti, tre volte premio Oscar per la scenografia.'},
       sug:{name:'Suggerigoffredo',rar:'c',tag:'Sa la battuta prima di tutti.',desc:'Tiene insieme lo spettacolo restando nell’ombra: sussurra la battuta quando qualcuno si blocca e il pubblico non lo saprà mai.',ref:'Un mestiere antico del teatro, che per definizione nessuno deve vedere.'},
       sce:{name:'Goffr. R. Martin',rar:'e',tag:'Scrive le parole che tutti ricorderanno.',desc:'Dietro ogni scena c’è una pagina bianca che qualcuno ha riempito. Sa cosa dire e, soprattutto, cosa lasciare non detto.',ref:'Pensa a Tonino Guerra, che con Fellini ha scritto Amarcord.'},
       cos:{name:'Goffredo Costumista',rar:'c',tag:'Racconta chi sei prima che tu parli.',desc:'Un cappotto, un colore, un orlo: il costume dice età, mestiere e carattere in un’occhiata, senza una riga di dialogo.',ref:'Pensa a Milena Canonero, costumista premiata con quattro Oscar.'},
       fon:{name:'Nicolaffredo',rar:'r',tag:'Ascolta ciò che nessuno nota.',desc:'Passi, vento, un respiro: ogni suono di un film è stato scelto o costruito. Senza di lui anche la scena più bella sarebbe muta.',ref:'Pensa a Walter Murch, che ha firmato il suono di Apocalypse Now.'},
-      mac:{rar:'c',tag:'Fa muovere il mondo di scena.',desc:'Sposta scenografie, cavi e carrelli: tutto ciò che deve cambiare mentre il pubblico non guarda. Se lavora bene, nessuno se ne accorge.',ref:'Nei teatri è chi cambia la scena a sipario chiuso.'},
       tru:{name:'Goffy Trinket',rar:'c',tag:'Cambia un volto senza che si noti.',desc:'Cipria, cicatrici, mille anni in più: la pelle racconta la storia prima delle parole. E quando funziona, nessuno pensa che ci sia del trucco.',ref:'Pensa a Rick Baker, vincitore di sette premi Oscar per il trucco.'},
       reg:{name:'Goffredopher Nolan',rar:'e',tag:'Vede il film prima che esista.',desc:'Prima del primo ciak il film è già tutto nella sua testa. Parla con ogni reparto, e ogni scelta di luce, suono e costume passa da lui.',ref:'Pensa a Christopher Nolan, premio Oscar per la regia di Oppenheimer.'},
       cmm:{name:'Commissario Goffrester',rar:'l',tag:'Senza di lui l’eroe non saprebbe dove andare.',desc:'Nei film è sempre lì, un passo dietro l’eroe: indaga, avvisa, tiene in piedi la città. Non ha poteri né costume, eppure è lui a dare un senso a tutta la storia.',ref:'Pensa al commissario Gordon di Batman: senza di lui Gotham non avrebbe un eroe da chiamare.'},
@@ -4837,7 +4836,10 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
       var d=document.createElement('div');d.className='acard lock';
       var top=document.createElement('div');top.className='ac-top';
       top.appendChild(txt('span','','N. '+numOf(id)));top.appendChild(txt('span','','?'));d.appendChild(top);
-      var art=document.createElement('div');art.className='ac-art';var le=artEl(id,true);if(le.tagName==='IMG'){art.classList.add('has-img');}art.appendChild(le);d.appendChild(art);
+      var art=document.createElement('div');art.className='ac-art';
+      if(id==='segreta'){art.appendChild(txt('span','ac-qm','?'));}   /* la rarissima non mostra nessuna sagoma */
+      else{var le=artEl(id,true);if(le.tagName==='IMG'){art.classList.add('has-img');}art.appendChild(le);}
+      d.appendChild(art);
       d.appendChild(txt('b','ac-name',id==='segreta'?'Carta rarissima':'???'));
       return d;
     }
