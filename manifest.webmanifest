@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Inversus",
-  "short_name": "Inversus",
-  "description": "Inversus · 31 gennaio 2027 · Teatro Pirandello, San Nicola la Strada. Giochi, carte e un ospite segreto.",
+  "name": "InVersUs",
+  "short_name": "InVersUs",
+  "description": "InVersUs · 31 gennaio 2027 · Teatro Pirandello, San Nicola la Strada. Giochi, carte e Angelo Maggi come ospite.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
