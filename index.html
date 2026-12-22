@@ -526,27 +526,28 @@ section[id],footer[id]{scroll-margin-top:72px}
 .team-foto{margin:0;width:100%}
 .team-foto img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#000}
 .team-foto figcaption{margin-top:.7rem;font-size:.84rem;color:var(--dim)}
-.team-dich{margin:0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.2rem,4vw,3.6rem);align-items:start}
-.team-dich .team-motto{font:800 clamp(2rem,4.6vw,3.3rem)/1.04 var(--serif);letter-spacing:-.01em;color:var(--fg);margin:0}
+.team-dich{margin:0}
 .team-testo{max-width:60ch}
 .team-dich p{margin:0 0 1rem;color:var(--dim);line-height:1.65}
 .team-dich .team-chiusa{font:italic 700 clamp(1.2rem,2.2vw,1.5rem)/1.3 var(--serif);color:var(--fg);margin:1.5rem 0 1.2rem}
 .team-dich .team-firma{display:flex;align-items:center;gap:.7rem;font-weight:800;color:var(--fg);padding:0}
 .team-dich .team-firma::before{content:"";width:28px;height:2px;background:var(--purple);flex:none}
-@media(max-width:820px){.team-dich{grid-template-columns:minmax(0,1fr)}}
+.team-testo a{color:var(--fg);text-underline-offset:3px}
+.cuore{display:inline-block;width:.95em;height:auto;vertical-align:-.08em}
 /* dichiarazioni affiancate: si scorrono con il dito, con i nomi o con il pulsante in fondo */
-.dich{min-width:0;scroll-margin-top:84px}
-.dich-nomi{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.dich{min-width:0;scroll-margin-top:84px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.2rem,4vw,3.6rem);align-items:start}
+.dich-nomi{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
 .dich-nomi[hidden]{display:none}
 .dich-nomi button{min-height:44px;padding:.5rem 1.2rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg);font:700 .95rem var(--sans);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .dich-nomi button:hover{border-color:var(--fg)}
 .dich-nomi button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.dich-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;transition:height .3s ease}
+.dich-track{position:relative;margin:0 -6px;display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;transition:height .3s ease}
 .dich-track::-webkit-scrollbar{display:none}
-.dich-track>.team-dich{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding-bottom:.4rem}
+.dich-track>.team-dich{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding:0 6px .4rem}
 .dich-fine{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
 .dich-fine .btn{min-height:44px}
-@media(max-width:820px){.dich{scroll-margin-top:116px}.dich-fine{padding-right:3px}}
+@media(max-width:820px){.dich{scroll-margin-top:116px;grid-template-columns:minmax(0,1fr);gap:1.4rem}.dich-nomi{flex-flow:row wrap}}
+@media(max-width:360px){.dich-nomi{gap:.4rem}.dich-nomi button{padding:.5rem .75rem;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){.dich-track{transition:none}}
 .cal{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
 .cal .btn{padding:.6rem 1rem;font-size:.72rem}
@@ -1464,9 +1465,8 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
       <div class="dich-nomi" id="dich-nomi" hidden></div>
       <div class="dich-track" id="dich-track">
       <blockquote class="team-dich" data-nome="Alessandro">
-        <p class="team-motto">Sic Parvis Magna.</p>
         <div class="team-testo">
-        <p>Non ho mai creduto che le grandi ambizioni debbano appartenere soltanto a chi è già arrivato in alto. Non esistono porte troppo grandi a cui bussare, persone troppo importanti da incontrare o traguardi troppo ambiziosi da inseguire. Non conta da dove si parte, ma quanto in alto si è disposti a guardare.</p>
+        <p>Sic Parvis Magna. Non ho mai creduto che le grandi ambizioni debbano appartenere soltanto a chi è già arrivato in alto. Non esistono porte troppo grandi a cui bussare, persone troppo importanti da incontrare o traguardi troppo ambiziosi da inseguire. Non conta da dove si parte, ma quanto in alto si è disposti a guardare.</p>
         <p>Voglio farlo insieme alle persone con cui condivido molto più di un progetto: gli amici di sempre, diventati compagni di una visione comune. Credo in una leadership che non conosce protagonismi, che non teme di mettersi in gioco, sporcarsi le mani e assumersi responsabilità.</p>
         <p>Non mi interessa arrivare in cima da solo, ma costruire una squadra capace di crescere, superare i propri limiti e trasformare ogni piccolo traguardo in un nuovo punto di partenza.</p>
         <p class="team-chiusa">Non siamo partiti per trovare il nostro posto nel mondo, ma per costruirne uno che ancora non esiste.</p>
@@ -1474,7 +1474,6 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
         </div>
       </blockquote>
       <blockquote class="team-dich" data-nome="Luca">
-        <p class="team-motto">L’inferno risponde a noi.</p>
         <div class="team-testo">
         <p>Da tutta la vita ho voluto creare qualcosa di concreto. Da giochi a storie, poi ho perso la rotta.</p>
         <p>Non capivo che l’unica strada corretta per me fosse sentirmi parte di quei mondi che immaginavo da piccolo, e tutto pensavo purché un giorno di crearne uno tutto mio.</p>
@@ -1484,6 +1483,14 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
         <p>Perderemo? Non credo, ma nel caso, faremo anche quello insieme.</p>
         <p class="team-chiusa">Mi sento più InVersUs di InVersUs stesso, e non sono mai stato più libero.</p>
         <div class="dich-fine"><footer class="team-firma">Luca</footer></div>
+        </div>
+      </blockquote>
+      <blockquote class="team-dich" data-nome="Ultra Eco">
+        <div class="team-testo">
+        <p>Ciò che siamo riusciti a fare oggi è solo l’inizio. <a href="https://www.instagram.com/inversus_._/" target="_blank" rel="noopener">@inversus_._</a> in fin dei conti è tutto ciò che abbiamo sognato di fare sin da quando abbiamo aperto questo progetto. Portare un ospite come Angelo Maggi nella nostra piccola città non può che essere un sogno.</p>
+        <p>Ultra Eco è l’insieme dei sogni di noi 5 che siamo cresciuti insieme, ma anche di tutti coloro che lavorano con noi e di voi che ci continuate a supportare.</p>
+        <p class="team-chiusa">Quindi abbiate fede nei vostri sogni, provate a fare ciò che vi prefissate e in un mondo dove nulla è scontato, credete in voi. Sempre.&nbsp;<svg class="cuore" viewBox="0 0 24 22" role="img" aria-label="cuore"><path d="M12 21C5 15.6 1 11.6 1 7.1 1 3.7 3.6 1 6.9 1 9 1 10.9 2.1 12 3.9 13.1 2.1 15 1 17.1 1 20.4 1 23 3.7 23 7.1 23 11.6 19 15.6 12 21Z" fill="#ff3fa4"/></svg></p>
+        <div class="dich-fine"><footer class="team-firma">Ultra Eco</footer></div>
         </div>
       </blockquote>
       </div>
