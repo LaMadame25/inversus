@@ -105,6 +105,22 @@ section[id],footer[id]{scroll-margin-top:72px}
 }
 
 /* ---------- FASCIA DELLA FASE (cambia con la data) ---------- */
+/* ---------- avviso «Si vota adesso»: appeso sotto il menu, compare quando la regia apre la votazione ---------- */
+.votoav{position:absolute;top:calc(100% + .7rem);left:50%;width:min(calc(100% - 1.6rem),460px);transform:translate(-50%,-1.2rem);opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s;
+  display:flex;align-items:center;gap:.9rem;padding:.85rem 3rem .85rem 1.1rem;border-radius:18px;background:#fff;color:#000;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 14px 40px rgba(0,0,0,.45)}
+.votoav[hidden]{display:none}
+.votoav.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s var(--ease),opacity .3s}
+.va-tx{flex:1;min-width:0}
+.va-tx strong{display:block;font:400 1.35rem/1.1 var(--titoli);text-transform:uppercase;letter-spacing:.01em}
+.va-tx span{display:block;margin-top:.2rem;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere;color:#33303d;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.va-go{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 1.2rem;border-radius:99px;background:#9100F9;color:#fff;font:800 .95rem var(--sans);text-decoration:none}
+.va-x{position:absolute;top:.2rem;right:.2rem;width:2.75rem;height:2.75rem;appearance:none;border:0;border-radius:50%;background:none;color:#33303d;font:700 .95rem var(--sans);cursor:pointer}
+.va-go:focus-visible,.va-x:focus-visible{outline:3px solid #000;outline-offset:2px}
+#nav-voto[hidden]{display:none}
+.nav ul #nav-voto a{color:var(--fg);font-weight:800}
+#nav-voto a::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--purple);margin-right:.45em}
+.si-vota .installbar{display:none}
+@media(prefers-reduced-motion:reduce){.votoav,.votoav.on{transition:none}}
 .phase{background:var(--purple);color:#fff;text-align:center;padding:.55rem 1.25rem;font:700 .82rem/1.4 var(--sans);letter-spacing:.02em}
 .phase[hidden]{display:none}
 .phase a{color:#fff;font-weight:800;text-underline-offset:3px;margin-left:.4rem}
@@ -1074,6 +1090,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
     <a class="brand" href="#top" aria-label="Inversus — torna in cima">INVERSUS</a>
     <nav aria-label="Principale">
       <ul>
+        <li id="nav-voto" hidden><a href="/voto">Vota</a></li>
         <li><a href="#evento">L'evento</a></li>
         <li data-biglietti><a href="https://buytickets.at/inversus/2597625" target="_blank" rel="noopener">Biglietti ↗</a></li>
         <li><a href="#buio">Al buio</a></li>
@@ -1089,6 +1106,11 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
       <b aria-hidden="true">⇄</b><span>Inverti</span>
     </button>
   </div>
+  <aside class="votoav" id="votoav" aria-label="Votazione dal vivo" hidden>
+    <div class="va-tx" role="status"><strong id="va-t"></strong><span id="va-p"></span></div>
+    <a class="va-go" id="va-go" href="/voto">Vota</a>
+    <button class="va-x" id="va-x" type="button" aria-label="Chiudi l’avviso">✕</button>
+  </aside>
 </header>
 
 <main id="top">
@@ -1874,6 +1896,43 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
     netCall('inv_conta',{p_evento:ev});
   }
   track('visita');
+
+  /* ---------- Avviso della votazione dal vivo: lo accende la regia con «Apri al pubblico», lo spegne «Chiudi al pubblico» ---------- */
+  (function(){
+    if(!NET){return;}
+    var box=document.getElementById('votoav'),voce=document.getElementById('nav-voto'),T=document.getElementById('va-t'),P=document.getElementById('va-p'),go=document.getElementById('va-go');
+    var K='inversus-avviso-voto',tm=0,ultimo=0,v=0,giu=false,ora='';
+    function chiuso(){try{return sessionStorage.getItem(K);}catch(_){return giu;}}
+    function mostra(r){
+      var s=r&&r.s,m=s&&s.m,on=!!r&&r.fase!=='chiusa',t='',p='',b='Vota';
+      document.body.classList.toggle('si-vota',on);voce.hidden=!on;
+      if(!on){box.classList.remove('on');ora='';return;}
+      var w=s&&s.vince&&(s.vince==='a'?s.a:s.b),duello=s&&s.a&&s.b?s.a.nome+' contro '+s.b.nome:'';
+      if(!s||r.fase==='attesa'){t='La votazione è aperta';p='Entra: tra poco parte il primo scontro.';b='Entra';}
+      else if(m==='dibattito'||m==='voto'){t='Si vota adesso';p=duello;}
+      else if(m==='spareggio'){t='Parità, si rivota';p=duello;}
+      else if(m==='rivela'){t='Non è finita';p='Torna subito alla votazione.';b='Entra';}
+      else if(m==='esito'&&s.finale){t='Ha vinto '+w.nome;p='Guarda com’è andata.';b='Guarda';}
+      else{t='Votazione in corso';p=m==='esito'?'Passa '+w.nome+'.':duello;b='Entra';}
+      ora=(s?s.id+(m==='rivela'?'r':''):'0');      /* chi chiude l'avviso lo rivede solo al prossimo scontro */
+      if(T.textContent!==t){T.textContent=t;}if(P.textContent!==p){P.textContent=p;}go.textContent=b;
+      if(chiuso()===ora){box.classList.remove('on');return;}
+      if(!box.classList.contains('on')){box.hidden=false;void box.offsetWidth;box.classList.add('on');}
+    }
+    function dopo(ms){clearTimeout(tm);tm=setTimeout(chiedi,ms+Math.random()*ms*.25);}
+    function chiedi(){
+      if(document.hidden){return;}                /* riparte da solo quando la pagina torna davanti */
+      ultimo=Date.now();
+      netCall('voto_stato',{p_token:null,p_v:v}).then(function(r){
+        if(r&&r.ok){v=r.v;mostra(r);dopo(r.fase==='chiusa'?60000:12000);}
+        else{dopo(60000);}
+      });
+    }
+    document.getElementById('va-x').addEventListener('click',function(){giu=ora;try{sessionStorage.setItem(K,ora);}catch(_){}box.classList.remove('on');});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-ultimo>3000){chiedi();}});
+    window.addEventListener('pageshow',function(e){if(e.persisted){chiedi();}});
+    setTimeout(chiedi,900);
+  })();
 
   /* ---------- Inverti tema ---------- */
   var invBtn=document.getElementById('invert');
