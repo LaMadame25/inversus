@@ -2,7 +2,7 @@
    Rende il sito installabile e utilizzabile anche senza rete.
    Strategia: prima la rete (così ogni aggiornamento arriva subito); se la rete non c'è o è troppo lenta
    si usa l'ultima copia salvata. Le chiamate all'archivio online (profili, classifica) non vengono toccate. */
-var CACHE = 'inversus-v1';
+var CACHE = 'inversus-v2';
 var SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og.png'];
 
 self.addEventListener('install', function (e) {
@@ -64,6 +64,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET' || req.headers.has('range')) { return; }
   var url = new URL(req.url);
   if (url.origin === location.origin) {
+    /* voto e regia devono arrivare sempre dalla rete: mai la home al loro posto, mai salvate come home */
+    if (/\/(voto|regia)(\.html)?$/.test(url.pathname)) { return; }
     if (req.mode === 'navigate') {
       e.respondWith(netFirst(req, new Request('./index.html')));
     } else {
