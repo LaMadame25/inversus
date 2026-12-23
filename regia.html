@@ -99,7 +99,7 @@ summary{cursor:pointer;font-weight:700;padding:.8rem 0;min-height:44px}
     <div class="faccia" id="p-f" hidden><div id="fa"><b></b><em></em></div><div id="fb"><b></b><em></em></div></div>
     <button class="btn p grosso" id="b-vai" type="button"></button>
     <p class="aiuto" id="p-a" style="margin-top:.7rem"></p>
-    <div class="due" id="p-due"><button class="btn" id="b-ora" type="button">Vota adesso</button><button class="btn" id="b-30" type="button">+30 secondi</button></div>
+    <div class="due" id="p-due"><button class="btn" id="b-ora" type="button">Ultimi secondi</button><button class="btn" id="b-30" type="button">+30 secondi</button></div>
     <p class="err" id="e-palco" role="alert"></p>
     <details id="d-mano"><summary>Scegli il vincitore a mano</summary><p class="aiuto">Se internet cade o c'è una parità: decidete per alzata di mano o applausi e tocca chi ha vinto.</p><div class="due"><button class="btn" id="b-a" type="button"></button><button class="btn" id="b-b" type="button"></button></div></details>
     <details><summary>Tabellone</summary><div class="tab" id="tab"></div></details>
@@ -120,8 +120,8 @@ summary{cursor:pointer;font-weight:700;padding:.8rem 0;min-height:44px}
   </section>
 
   <form id="t-tempi" hidden>
-    <label for="i-dib">Dibattito dei giudici, in secondi</label><input id="i-dib" type="number" inputmode="numeric" min="0" max="1800" required><p class="aiuto">120 secondi sono 30 per ogni giudice. Con 0 non c'è limite: apri tu il voto con «Vota adesso».</p>
-    <label for="i-voto">Tempo per votare, in secondi</label><input id="i-voto" type="number" inputmode="numeric" min="8" max="180" required>
+    <label for="i-dib">Dibattito dei giudici, in secondi</label><input id="i-dib" type="number" inputmode="numeric" min="0" max="1800" required><p class="aiuto">120 secondi sono 30 per ogni giudice. Il pubblico vota già da qui. Con 0 non c'è limite: chiudi tu con «Ultimi secondi».</p>
+    <label for="i-voto">Ultimi secondi per votare, dopo il dibattito</label><input id="i-voto" type="number" inputmode="numeric" min="8" max="180" required>
     <label for="i-spa">Spareggio, in secondi</label><input id="i-spa" type="number" inputmode="numeric" min="8" max="60" required>
     <label for="i-cod">Codice sala (facoltativo)</label><input id="i-cod" maxlength="12" autocapitalize="characters" autocomplete="off"><p class="aiuto">Se lo scrivi, può votare solo chi lo conosce: lo dici tu al microfono.</p>
     <p class="aiuto" id="i-stima" style="margin-top:1rem;font-weight:700"></p>
@@ -207,8 +207,8 @@ function disegna(){
   var att=s&&(m==='rivela'||m==='dibattito'||m==='voto'||m==='conta'||m==='spareggio'||m==='parita');
   if(!R.tab.length){T='Prima i personaggi';v.textContent='Vai ai personaggi';azione='>pers';A='Servono 8 o 16 personaggi e quello segreto. Per una prova veloce ne bastano 4.';}
   else if(R.fase==='chiusa'){T='Chiuso al pubblico';v.textContent='Apri al pubblico';azione='apri';A='Da questo momento i telefoni entrano. Lo scontro non parte finché non lo avvii tu.';}
-  else if(att){T={rivela:'Rivelazione',dibattito:'Parlano i giudici',voto:'Si vota',conta:'Conteggio',spareggio:'Parità, si rivota',parita:'Parità'}[m];
-    A={rivela:'I telefoni sono al buio. Tra poco vedono chi è.',dibattito:s.fine?'Allo scadere il voto si apre da solo.':'Nessun limite di tempo: apri tu il voto.',voto:'Allo scadere conta da solo e fa passare chi vince.',conta:'Un secondo.',spareggio:'Lo spareggio parte da solo.',parita:'Nessuno ha vinto: scegli tu qui sotto, o rigioca lo scontro.'}[m];}
+  else if(att){T={rivela:'Rivelazione',dibattito:'Parlano i giudici',voto:s.giro===1?'Ultimi secondi':'Si vota',conta:'Conteggio',spareggio:'Parità, si rivota',parita:'Parità'}[m];
+    A={rivela:'I telefoni sono al buio. Tra poco vedono chi è.',dibattito:'Il pubblico può già votare. '+(s.fine?'Allo scadere restano gli ultimi '+R.tempi.voto+' secondi.':'Quando i giudici hanno finito, tocca «Ultimi secondi».'),voto:'Allo scadere conta da solo e fa passare chi vince.',conta:'Un secondo.',spareggio:'Lo spareggio parte da solo.',parita:'Nessuno ha vinto: scegli tu qui sotto, o rigioca lo scontro.'}[m];}
   else if(n){T=m==='esito'?'Passa '+P(s.vince==='a'?s.a:s.b).nome:'Pronti';
     if(n.segreto){v.textContent='Rivela il personaggio segreto';A='Il pubblico crede che il torneo sia finito. I telefoni vanno al buio, poi appare '+P(n.b).nome+' e parte il dibattito.';}
     else{v.textContent='Avvia il dibattito: '+P(n.a).nome+' contro '+P(n.b).nome;A=n.turno+', scontro '+n.n+'.';}azione='dibattito';}
@@ -216,7 +216,7 @@ function disegna(){
   $('p-t').textContent=T;$('p-a').textContent=A;v.hidden=!azione;
   $('p-n').textContent='';[[R.votanti,R.votanti===1?'telefono entrato':'telefoni entrati'],s?[s.va+s.vb,s.va+s.vb===1?'voto':'voti']:null,s?[s.turno,'']:null].forEach(function(x){if(x){var e=el('span');e.appendChild(el('strong','',x[0]));e.appendChild(document.createTextNode(' '+x[1]));$('p-n').appendChild(e);}});
   $('p-f').hidden=!s;
-  if(s){[['fa','a',s.va],['fb','b',s.vb]].forEach(function(z){var e=$(z[0]),id=s[z[1]];if(e.dataset.id!==String(id)){sfondo(e,id);}e.querySelector('b').textContent=P(id).nome;e.querySelector('em').textContent=m==='dibattito'||m==='rivela'?'':z[2]+(z[2]===1?' voto':' voti');e.classList.toggle('vin',m==='esito'&&s.vince===z[1]);e.classList.toggle('per',m==='esito'&&s.vince!==z[1]);});}
+  if(s){[['fa','a',s.va],['fb','b',s.vb]].forEach(function(z){var e=$(z[0]),id=s[z[1]];if(e.dataset.id!==String(id)){sfondo(e,id);}e.querySelector('b').textContent=P(id).nome;e.querySelector('em').textContent=m==='rivela'?'':z[2]+(z[2]===1?' voto':' voti');e.classList.toggle('vin',m==='esito'&&s.vince===z[1]);e.classList.toggle('per',m==='esito'&&s.vince!==z[1]);});}
   $('p-due').hidden=!(m==='dibattito'||m==='voto');$('b-ora').disabled=m!=='dibattito';
   var man=att&&m!=='rivela';$('d-mano').hidden=!man;if(m==='parita'){$('d-mano').open=true;}
   if(man){$('b-a').textContent='Vince '+P(s.a).nome;$('b-b').textContent='Vince '+P(s.b).nome;}

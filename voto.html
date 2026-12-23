@@ -174,7 +174,7 @@ function mettiFoto(box,id,nome){
   fotoDi(id,scarica).then(function(f){if(f&&box.dataset.id===String(id)){box.className='foto';box.textContent='';box.style.backgroundImage='url("'+f+'")';}}).catch(function(){setTimeout(function(){if(box.dataset.id===String(id)&&!FOTO[id]){mettiFoto(box,id,nome);}},2500);});
 }
 /* scarico le foto con calma, una alla volta e in momenti diversi: 160 telefoni insieme non devono intasare la rete */
-var coda=[],scaricando=false;
+var coda=[],scaricando=false,confermato=0;
 function precarica(){
   if(scaricando||!coda.length){return;}
   scaricando=true;var id=coda.shift();
@@ -206,10 +206,10 @@ function perc(a,b){var t=a+b;if(!t){return [50,50];}var x=Math.round(a*100/t);if
 function disegna(){
   var s=S&&S.s,m=s&&s.m;
   if(!S){return;}
-  if(S.fase==='chiusa'){sveglio(false);testo('Tra poco si vota','Tieni questa pagina aperta: quando il moderatore apre la votazione, parte da sola.');return;}
+  if(S.fase==='chiusa'){sveglio(false);testo('Tra poco si vota','Tieni questa pagina aperta: quando il moderatore apre la votazione, parte da sola. Non devi registrarti.');return;}
   sveglio(true);
   if(!GRANDE&&!tok){return;}
-  if(!s||S.fase==='attesa'){testo('Ci siamo',GRANDE?'Inquadra il codice o vai su inversus.netlify.app/voto':'Ascolta i giudici, poi scegli tu chi passa il turno.',{volti:!GRANDE,qr:true});return;}
+  if(!s||S.fase==='attesa'){testo('Ci siamo',GRANDE?'Inquadra il codice o vai su inversus.netlify.app/voto':'Appena parte il dibattito puoi votare. Non devi registrarti.',{volti:!GRANDE,qr:true});return;}
   if(S.fase==='finita'){
     var w=s.vince==='a'?s.a:s.b,pc=perc(s.va,s.vb);mostra('vince');$('turno').textContent='';$('v-p').textContent='Ha vinto il torneo';$('v-n').textContent=w.nome;adatta($('v-n'));
     $('v-q').textContent=s.manuale?'':(s.vince==='a'?pc[0]:pc[1])+'% dei voti nell\'ultimo scontro';if($('vince').querySelector('.foto').dataset.id!==String(w.id)){mettiFoto($('vince').querySelector('.foto'),w.id,w.nome);}
@@ -221,23 +221,23 @@ function disegna(){
   var A=$('la'),B=$('lb');
   if(A.dataset.id!==String(s.a.id)){lato(A,s.a);}
   if(B.dataset.id!==String(s.b.id)){lato(B,s.b);if(s.ultimo&&!svelato[s.id]){svelato[s.id]=1;B.classList.add('svela');vibra([80,60,200]);setTimeout(function(){B.classList.remove('svela');},3200);}}
-  var vota=m==='voto'&&!GRANDE,sc=mio&&mio.s===s.id&&mio.g===s.giro?mio.x:null,pcs=m==='esito'?perc(s.va,s.vb):null;
+  var aperto=m==='voto'||m==='dibattito',vota=aperto&&!GRANDE,sc=mio&&mio.s===s.id&&mio.g===s.giro?mio.x:null,pcs=m==='esito'?perc(s.va,s.vb):null;
   [[A,'a'],[B,'b']].forEach(function(z){
-    var b=z[0],x=z[1],sel=sc===x&&(m==='voto'||m==='conta'),vin=m==='esito'&&s.vince===x,g=b.querySelector('.segno'),pp=b.querySelector('.perc');
+    var b=z[0],x=z[1],sel=sc===x&&(aperto||m==='conta'),vin=m==='esito'&&s.vince===x,g=b.querySelector('.segno'),pp=b.querySelector('.perc');
     b.disabled=!vota;b.setAttribute('aria-pressed',sel?'true':'false');b.classList.toggle('scelto',!!sel);
-    b.classList.toggle('spento',m==='esito'?!vin:!!(sc&&!sel&&(m==='voto'||m==='conta')));
+    b.classList.toggle('spento',m==='esito'?!vin:!!(sc&&!sel&&(aperto||m==='conta')));
     g.hidden=!(sel||vin);g.textContent=vin?(s.finale?'Vince il torneo':'Passa il turno'):(invio?'Invio il voto':'Il tuo voto');
     pp.hidden=!(pcs&&!s.manuale);if(pcs){pp.textContent=(x==='a'?pcs[0]:pcs[1])+'%';}
   });
   $('duello').style.setProperty('--q',m==='esito'?(s.vince==='a'?'66%':'34%'):'50%');
   var r=$('r-t'),q=$('r-s'),n=s.voti===1?'1 voto':s.voti+' voti';
-  if(m==='dibattito'){r.textContent='Parlano i giudici';q.textContent=s.fine?'Il voto si apre da solo allo scadere':'Tra poco si vota';}
+  if(m==='dibattito'){r.textContent=sc?'Voto preso':'Parlano i giudici';q.textContent=GRANDE?'Si può già votare · '+n:sc?'Puoi cambiare idea · '+n:'Puoi già votare: tocca chi vuoi';}
   else if(m==='spareggio'){r.textContent='Parità, si rivota';q.textContent='Preparati';}
-  else if(m==='voto'){r.textContent=sc?'Voto preso':(GRANDE?'Si vota':'Vota adesso');q.textContent=(sc?'Puoi cambiare idea · ':(GRANDE?'':'Tocca chi vuoi · '))+n;}
+  else if(m==='voto'){r.textContent=sc?'Voto preso':s.giro===1?'Ultimi secondi':(GRANDE?'Si vota':'Vota adesso');q.textContent=(sc?'Puoi cambiare idea · ':(GRANDE?'':'Tocca chi vuoi · '))+n;}
   else if(m==='conta'){r.textContent='Conto i voti';q.textContent=n;}
   else if(m==='parita'){r.textContent='Parità';q.textContent='Decide il moderatore';}
   else if(m==='esito'){var w2=s.vince==='a'?s.a:s.b;r.textContent=s.finale?w2.nome+' vince il torneo':'Passa '+w2.nome;q.textContent=s.manuale?'Scelto dal moderatore':n;}
-  if(m==='voto'&&ultimaVib!==s.id+'/'+s.giro){ultimaVib=s.id+'/'+s.giro;vibra(120);}
+  if(m==='voto'&&ultimaVib!==s.id+'/'+s.giro){ultimaVib=s.id+'/'+s.giro;if(!sc){vibra([120,80,120]);}}
 }
 function vibra(x){try{if(!GRANDE&&navigator.vibrate){navigator.vibrate(x);}}catch(e){}}
 var bk=-1;
@@ -294,7 +294,8 @@ function giro(){
     if(r.pers){PERS=r.pers;NOMI={};PERS.forEach(function(p){NOMI[p.id]=p.nome;});coda=PERS.map(function(p){return p.id;}).filter(function(i){return FOTO[i]===undefined;}).sort(function(){return Math.random()-.5;});setTimeout(precarica,Math.random()*2500);volti();}
     if(r.tab){TAB=r.tab;if(!$('foglio').hidden){tabellone();}}
     V=r.v;var vecchio=S&&S.s;S=r;
-    if(r.s&&r.s.mio&&!invio){mio={s:r.s.id,g:r.s.giro,x:r.s.mio};}
+    if(r.s&&r.s.mio&&!invio&&t0>=confermato){   /* una risposta partita prima del voto non deve riportare la scelta vecchia */
+      mio={s:r.s.id,g:r.s.giro,x:r.s.mio};}
     if(!r.s||!vecchio||vecchio.id!==r.s.id){bk=-1;}
     locale();
     if(tok&&!r.dentro){tok=null;mem(K,null);mio=null;}
@@ -315,18 +316,20 @@ function entra(cod){
   }).catch(function(){errori++;$('rete').hidden=false;programma(1500+Math.random()*1500);});
 }
 $('f-codice').addEventListener('submit',function(e){e.preventDefault();var v=$('i-codice').value.trim();if(v){entra(v);}});
+/* fino a quando ha senso riprovare a mandare il voto: guarda lo stato di adesso, non quello di quando hai toccato */
+function ancora(s){var c=S&&S.s;if(!c||c.id!==s.id||c.giro!==s.giro){return false;}return c.m==='dibattito'||(c.m==='voto'&&adesso()<c.fine+900)||(c.m==='conta'&&adesso()<c.fine-400);}
 function vota(x){
-  var s=S&&S.s;if(!s||s.m!=='voto'||(mio&&mio.s===s.id&&mio.g===s.giro&&mio.x===x&&!invio)){return;}
+  var s=S&&S.s;if(!s||(s.m!=='voto'&&s.m!=='dibattito')||(mio&&mio.s===s.id&&mio.g===s.giro&&mio.x===x&&!invio)){return;}
   mio={s:s.id,g:s.giro,x:x};var io=invio={s:s.id,x:x};vibra(30);disegna();
   (function manda(){
     if(invio!==io){return;}
     api('voto_vota',{p_token:tok,p_scontro:s.id,p_scelta:x},5000).then(function(r){
       if(invio!==io){return;}
-      if(r.ok){invio=null;}
+      if(r.ok){invio=null;confermato=Date.now();}
       else if(r.errore==='non_ancora'){setTimeout(manda,400);return;}
       else{invio=null;mio=null;if(r.errore==='token'){tok=null;mem(K,null);giro();return;}}
       disegna();
-    }).catch(function(){if(invio===io&&adesso()<s.fine+900){setTimeout(manda,500);}else{invio=null;mio=null;disegna();}});
+    }).catch(function(){if(invio===io&&ancora(s)){setTimeout(manda,500);}else{invio=null;mio=null;disegna();}});
   })();
 }
 $('la').addEventListener('click',function(){vota('a');});$('lb').addEventListener('click',function(){vota('b');});
