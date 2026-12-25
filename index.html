@@ -27,7 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://inversus.netlify.app/og.png">
 <link rel="canonical" href="https://inversus.netlify.app/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"InVersUs","description":"Un evento dedicato al Background, le figure secondarie ma incredibilmente impattanti. Ospite: Angelo Maggi, attore e doppiatore.","doorTime":"2027-01-31T16:00:00+01:00","startDate":"2027-01-31T16:30:00+01:00","endDate":"2027-02-01T00:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Teatro Pirandello","address":{"@type":"PostalAddress","addressLocality":"San Nicola la Strada","addressRegion":"CE","addressCountry":"IT"}},"performer":{"@type":"Person","name":"Angelo Maggi"},"offers":{"@type":"Offer","url":"https://buytickets.at/inversus/2597625"},"image":"https://inversus.netlify.app/og.png","url":"https://inversus.netlify.app/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"InVersUs","description":"Un evento dedicato al Background, le figure secondarie ma incredibilmente impattanti. Ospite: Angelo Maggi, attore e doppiatore.","doorTime":"2027-01-31T16:00:00+01:00","startDate":"2027-01-31T16:30:00+01:00","endDate":"2027-02-01T00:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Teatro Pirandello","address":{"@type":"PostalAddress","streetAddress":"Via G. Leone 8","postalCode":"81020","addressLocality":"San Nicola la Strada","addressRegion":"CE","addressCountry":"IT"}},"performer":{"@type":"Person","name":"Angelo Maggi"},"offers":{"@type":"Offer","url":"https://buytickets.at/inversus/2597625"},"image":"https://inversus.netlify.app/og.png","url":"https://inversus.netlify.app/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
@@ -105,6 +105,22 @@ section[id],footer[id]{scroll-margin-top:72px}
 }
 
 /* ---------- FASCIA DELLA FASE (cambia con la data) ---------- */
+/* ---------- avviso «Si vota adesso»: appeso sotto il menu, compare quando la regia apre la votazione ---------- */
+.votoav{position:absolute;top:calc(100% + .7rem);left:50%;width:min(calc(100% - 1.6rem),460px);transform:translate(-50%,-1.2rem);opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s;
+  display:flex;align-items:center;gap:.9rem;padding:.85rem 3rem .85rem 1.1rem;border-radius:18px;background:#fff;color:#000;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 14px 40px rgba(0,0,0,.45)}
+.votoav[hidden]{display:none}
+.votoav.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s var(--ease),opacity .3s}
+.va-tx{flex:1;min-width:0}
+.va-tx strong{display:block;font:400 1.35rem/1.1 var(--titoli);text-transform:uppercase;letter-spacing:.01em}
+.va-tx span{display:block;margin-top:.2rem;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere;color:#33303d;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.va-go{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 1.2rem;border-radius:99px;background:#9100F9;color:#fff;font:800 .95rem var(--sans);text-decoration:none}
+.va-x{position:absolute;top:.2rem;right:.2rem;width:2.75rem;height:2.75rem;appearance:none;border:0;border-radius:50%;background:none;color:#33303d;font:700 .95rem var(--sans);cursor:pointer}
+.va-go:focus-visible,.va-x:focus-visible{outline:3px solid #000;outline-offset:2px}
+#nav-voto[hidden]{display:none}
+.nav ul #nav-voto a{color:var(--fg);font-weight:800}
+#nav-voto a::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--purple);margin-right:.45em}
+.si-vota .installbar{display:none}
+@media(prefers-reduced-motion:reduce){.votoav,.votoav.on{transition:none}}
 .phase{background:var(--purple);color:#fff;text-align:center;padding:.55rem 1.25rem;font:700 .82rem/1.4 var(--sans);letter-spacing:.02em}
 .phase[hidden]{display:none}
 .phase a{color:#fff;font-weight:800;text-underline-offset:3px;margin-left:.4rem}
@@ -718,6 +734,12 @@ section[id],footer[id]{scroll-margin-top:72px}
 .gacct b{color:var(--fg)}
 .gacct .gb{display:flex;flex-wrap:wrap;gap:.5rem}
 .gacct .btn{padding:.5rem .95rem;font-size:.72rem}
+.alb-premio{display:flex;align-items:center;gap:1.1rem;margin:1rem auto;padding:1.1rem 1.2rem;border-radius:14px;background:#9100F9;color:#fff;text-align:left}
+.alb-premio[hidden]{display:none}
+.alb-premio .pq{flex:none;display:grid;place-items:center;width:4.4rem;height:6.1rem;border-radius:10px;background:#000;font:400 3.4rem/1 var(--titoli)}
+.alb-premio b{display:block;font:400 1.4rem/1.12 var(--titoli);text-transform:uppercase;letter-spacing:.01em}
+.alb-premio p{margin-top:.45rem;font-size:.92rem;line-height:1.45}
+@media(max-width:480px){.alb-premio{align-items:flex-start;gap:.9rem;padding:1rem}.alb-premio .pq{width:3.2rem;height:4.5rem;font-size:2.4rem}}
 .alb-dust{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.2rem;margin:-.2rem auto 1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .alb-dust .tx{flex:1 1 230px;min-width:0}
 .alb-dust b{font:800 1.05rem/1.2 var(--titoli)}
@@ -1074,6 +1096,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
     <a class="brand" href="#top" aria-label="Inversus — torna in cima">INVERSUS</a>
     <nav aria-label="Principale">
       <ul>
+        <li id="nav-voto" hidden><a href="/voto">Vota</a></li>
         <li><a href="#evento">L'evento</a></li>
         <li data-biglietti><a href="https://buytickets.at/inversus/2597625" target="_blank" rel="noopener">Biglietti ↗</a></li>
         <li><a href="#buio">Al buio</a></li>
@@ -1089,6 +1112,11 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
       <b aria-hidden="true">⇄</b><span>Inverti</span>
     </button>
   </div>
+  <aside class="votoav" id="votoav" aria-label="Votazione dal vivo" hidden>
+    <div class="va-tx" role="status"><strong id="va-t"></strong><span id="va-p"></span></div>
+    <a class="va-go" id="va-go" href="/voto">Vota</a>
+    <button class="va-x" id="va-x" type="button" aria-label="Chiudi l’avviso">✕</button>
+  </aside>
 </header>
 
 <main id="top">
@@ -1192,6 +1220,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
           <div class="card">
             <span class="lab">Dove</span>
             <span class="val"><a class="loc" href="https://maps.app.goo.gl/szPgCuUGGZmuPun57" target="_blank" rel="noopener" title="Apri su Google Maps" aria-label="Teatro Pirandello, San Nicola la Strada: apri su Google Maps (si apre in una nuova scheda)">Teatro Pirandello, San Nicola la Strada</a></span>
+            <p>Via G. Leone 8, 81020 San Nicola la Strada (CE)</p>
             <a class="btn btn-line" href="https://maps.app.goo.gl/szPgCuUGGZmuPun57" target="_blank" rel="noopener">Apri su Maps ↗</a>
           </div>
           <div class="card">
@@ -1583,7 +1612,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
       </div>
       <div>
         <h5>Quando e dove</h5>
-        <ul><li>Domenica 31 gennaio 2027</li><li><a class="loc" href="https://maps.app.goo.gl/szPgCuUGGZmuPun57" target="_blank" rel="noopener" title="Apri su Google Maps" aria-label="Teatro Pirandello, San Nicola la Strada: apri su Google Maps (si apre in una nuova scheda)">Teatro Pirandello</a></li><li><a class="loc" href="https://maps.app.goo.gl/szPgCuUGGZmuPun57" target="_blank" rel="noopener" title="Apri su Google Maps" aria-label="Teatro Pirandello, San Nicola la Strada: apri su Google Maps (si apre in una nuova scheda)">San Nicola la Strada</a></li></ul>
+        <ul><li>Domenica 31 gennaio 2027</li><li><a class="loc" href="https://maps.app.goo.gl/szPgCuUGGZmuPun57" target="_blank" rel="noopener" title="Apri su Google Maps" aria-label="Teatro Pirandello, San Nicola la Strada: apri su Google Maps (si apre in una nuova scheda)">Teatro Pirandello</a></li><li><a class="loc" href="https://maps.app.goo.gl/szPgCuUGGZmuPun57" target="_blank" rel="noopener" title="Apri su Google Maps" aria-label="Teatro Pirandello, San Nicola la Strada: apri su Google Maps (si apre in una nuova scheda)">San Nicola la Strada</a></li><li>Via G. Leone 8</li></ul>
       </div>
       <div>
         <h5>Seguici</h5>
@@ -1623,7 +1652,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
         <li>i tuoi punteggi della sfida del giorno, i giorni di fila e il bonus di polvere stellare ricevuto;</li>
         <li>le domande che scrivi per l’ospite, insieme al tuo nickname: le vede solo il team, non sono pubbliche e le puoi eliminare tu finché non vengono scelte;</li>
         <li>il momento in cui trovi la carta rarissima;</li>
-        <li>un contatto (per esempio il tuo Instagram), solo se decidi tu di lasciarlo.</li>
+        <li>un contatto (per esempio il tuo Instagram), solo se decidi tu di lasciarlo: ci serve per avvisarti del premio della carta segreta.</li>
       </ul>
       <p>Nickname, record e punteggi della sfida del giorno si vedono agli altri giocatori con un profilo, a meno che tu scelga di nasconderti dalla classifica. Le domande per l’ospite non si vedono mai agli altri giocatori.</p>
       <h3>Conteggi anonimi e «Ci sarò»</h3>
@@ -1639,7 +1668,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
       <p>Puoi eliminare subito il tuo profilo e tutti i dati collegati dal menu del gioco, con il pulsante «Elimina profilo». Puoi anche chiederci di vedere, correggere o cancellare i tuoi dati scrivendoci su Instagram. Hai inoltre il diritto di rivolgerti al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
       <h3>Se hai meno di 14 anni</h3>
       <p>Prima di creare un profilo chiedi il permesso a un genitore o a chi ne fa le veci.</p>
-      <p class="upd">Ultimo aggiornamento: 23 dicembre 2026.</p>
+      <p class="upd">Ultimo aggiornamento: 25 dicembre 2026.</p>
     </div>
   </div>
 </div>
@@ -1768,6 +1797,12 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
         <div class="gm-scroll">
           <h3>Album del Background <span class="gk" id="alb-count" style="margin-left:.5rem"></span></h3>
           <p class="intro">Ogni 10 livelli superati, anche in partite diverse, ricevi un pacchetto da 3 carte. Colleziona tutte le figure che lavorano dietro le quinte. Una carta è segreta e rarissima: può uscire da qualsiasi pacchetto.</p>
+          <div class="alb-premio" id="alb-premio" hidden>
+            <span class="pq" aria-hidden="true">?</span>
+            <div><b>Trovi la carta segreta? Vieni in redazione</b>
+            <p>Con Angelo Maggi e il team di Inversus. Vale per tutti quelli che la trovano.</p>
+            <p>Serve un profilo: senza, la carta non può uscire. Quando la trovi, qui sotto compare lo spazio per lasciarci il tuo contatto.</p></div>
+          </div>
           <div class="gacct" data-acct></div>
           <div class="alb-pack" id="alb-pack">
             <div class="tx"><b id="alb-pt"></b><p id="alb-ps"></p><span class="gbar" aria-hidden="true"><i id="alb-bar"></i></span></div>
@@ -1874,6 +1909,43 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
     netCall('inv_conta',{p_evento:ev});
   }
   track('visita');
+
+  /* ---------- Avviso della votazione dal vivo: lo accende la regia con «Apri al pubblico», lo spegne «Chiudi al pubblico» ---------- */
+  (function(){
+    if(!NET){return;}
+    var box=document.getElementById('votoav'),voce=document.getElementById('nav-voto'),T=document.getElementById('va-t'),P=document.getElementById('va-p'),go=document.getElementById('va-go');
+    var K='inversus-avviso-voto',tm=0,ultimo=0,v=0,giu=false,ora='';
+    function chiuso(){try{return sessionStorage.getItem(K);}catch(_){return giu;}}
+    function mostra(r){
+      var s=r&&r.s,m=s&&s.m,on=!!r&&r.fase!=='chiusa',t='',p='',b='Vota';
+      document.body.classList.toggle('si-vota',on);voce.hidden=!on;
+      if(!on){box.classList.remove('on');ora='';return;}
+      var w=s&&s.vince&&(s.vince==='a'?s.a:s.b),duello=s&&s.a&&s.b?s.a.nome+' contro '+s.b.nome:'';
+      if(!s||r.fase==='attesa'){t='La votazione è aperta';p='Entra: tra poco parte il primo scontro.';b='Entra';}
+      else if(m==='dibattito'||m==='voto'){t='Si vota adesso';p=duello;}
+      else if(m==='spareggio'){t='Parità, si rivota';p=duello;}
+      else if(m==='rivela'){t='Non è finita';p='Torna subito alla votazione.';b='Entra';}
+      else if(m==='esito'&&s.finale){t='Ha vinto '+w.nome;p='Guarda com’è andata.';b='Guarda';}
+      else{t='Votazione in corso';p=m==='esito'?'Passa '+w.nome+'.':duello;b='Entra';}
+      ora=(s?s.id+(m==='rivela'?'r':''):'0');      /* chi chiude l'avviso lo rivede solo al prossimo scontro */
+      if(T.textContent!==t){T.textContent=t;}if(P.textContent!==p){P.textContent=p;}go.textContent=b;
+      if(chiuso()===ora){box.classList.remove('on');return;}
+      if(!box.classList.contains('on')){box.hidden=false;void box.offsetWidth;box.classList.add('on');}
+    }
+    function dopo(ms){clearTimeout(tm);tm=setTimeout(chiedi,ms+Math.random()*ms*.25);}
+    function chiedi(){
+      if(document.hidden){return;}                /* riparte da solo quando la pagina torna davanti */
+      ultimo=Date.now();
+      netCall('voto_stato',{p_token:null,p_v:v}).then(function(r){
+        if(r&&r.ok){v=r.v;mostra(r);dopo(r.fase==='chiusa'?60000:12000);}
+        else{dopo(60000);}
+      });
+    }
+    document.getElementById('va-x').addEventListener('click',function(){giu=ora;try{sessionStorage.setItem(K,ora);}catch(_){}box.classList.remove('on');});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-ultimo>3000){chiedi();}});
+    window.addEventListener('pageshow',function(e){if(e.persisted){chiedi();}});
+    setTimeout(chiedi,900);
+  })();
 
   /* ---------- Inverti tema ---------- */
   var invBtn=document.getElementById('invert');
@@ -2130,7 +2202,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
 
   (function calendar(){
     var title='Inversus';   /* 16:00-00:00 ora italiana = 15:00-23:00 UTC */
-    var where='Teatro Pirandello, San Nicola la Strada';
+    var where='Teatro Pirandello, Via G. Leone 8, 81020 San Nicola la Strada CE';
     var desc='Apertura cancelli ore 16:00, inizio spettacolo ore 16:30. Gli orari potrebbero variare. Ospite: Angelo Maggi. Aggiornamenti su instagram.com/inversus_._';
     var g='https://calendar.google.com/calendar/render?action=TEMPLATE'
       +'&text='+encodeURIComponent(title)
@@ -2139,7 +2211,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
       +'&location='+encodeURIComponent(where);
     var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Inversus//IT','CALSCALE:GREGORIAN','BEGIN:VEVENT',
       'UID:inversus-20270131@inversus','DTSTAMP:20261201T000000Z','DTSTART:20270131T150000Z','DTEND:20270131T230000Z',
-      'SUMMARY:'+title,'LOCATION:Teatro Pirandello\\, San Nicola la Strada','DESCRIPTION:'+desc.replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+      'SUMMARY:'+title,'LOCATION:'+where.replace(/,/g,'\\,'),'DESCRIPTION:'+desc.replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
     document.getElementById('cal-g').href=g;
     document.getElementById('cal-ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
     document.getElementById('cal').hidden=false;
@@ -4801,6 +4873,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
       var D=CFG.dust,miss=CFG.price-AL.dust;
       document.getElementById('alb-dp').textContent='Ogni doppione si trasforma in polvere stellare: Comune '+D.c+' · Rara '+D.r+' · Epica '+D.e+' · Leggendaria '+D.l+'. Con '+CFG.price+' ✦ compri un pacchetto da 3 carte.'+(miss>0?' Te ne mancano '+miss+'.':'');
       var bb=document.getElementById('alb-buy');bb.textContent='Compra un pacchetto · '+CFG.price+' ✦';bb.disabled=miss>0;
+      document.getElementById('alb-premio').hidden=!ONLINE;   /* senza archivio online la carta non si può registrare: niente premio */
       var cc=document.getElementById('alb-contact');
       if(cc&&!cc.contains(document.activeElement)){cc.innerHTML='';var c=contactEl();if(c){cc.appendChild(c);}}
     }
@@ -4849,7 +4922,7 @@ footer{padding:clamp(3rem,7vw,5rem) 0 5.5rem}
       if(!SES||!AL.secret){return null;}
       var d=document.createElement('div');d.className='alb-contact';
       d.appendChild(txt('b','','Hai trovato la carta rarissima!'));
-      d.appendChild(txt('p','','Se vuoi, lascia un contatto (per esempio il tuo Instagram) così gli organizzatori ti riconoscono all’evento. È facoltativo.'));
+      d.appendChild(txt('p','','Hai vinto: vieni in redazione con Angelo Maggi e il team di Inversus. Lasciaci un contatto, per esempio il tuo Instagram: senza non possiamo avvisarti.'));
       var row=document.createElement('div');row.className='row';
       var inp=document.createElement('input');inp.type='text';inp.maxLength=60;inp.placeholder='@il_tuo_instagram';inp.value=AL.contact||'';inp.autocomplete='off';inp.setAttribute('aria-label','Contatto per gli organizzatori');
       var sv=mkBtn('Salva',null,true);
